@@ -1,0 +1,1357 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anvil — Forge better habits.</title>
+    <link
+        rel="icon"
+        type="image/png"
+        href="https://file.garden/adn8-rHxCVO98ZFx/anvilLogoOrange.png"
+    />
+    <link
+        rel="apple-touch-icon"
+        href="https://file.garden/adn8-rHxCVO98ZFx/anvilLogoOrange.png"
+    />
+    <meta name="description" content="Anvil is a lightweight task management application that helps you organize responsibilities, manage deadlines, and stay on track." />
+
+    <style>
+        :root {
+            --bg: #f6f1e8;
+            --panel: #fffdfa;
+            --text: #302a24;
+            --muted: #7d7267;
+            --line: #eae2d7;
+            --accent: #f07832;
+            --accent-dark: #d96120;
+            --accent-soft: #fff0e4;
+            --shadow: 0 18px 50px #4a352018;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px clamp(20px, 5vw, 72px);
+            background: #fffdfaeb;
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .header-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 17px;
+            background: var(--accent);
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .header-download:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: var(--accent);
+            border-radius: 11px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 8px 22px #f0783238;
+            transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px #f0783245;
+        }
+
+        /* Shared */
+
+        .eyebrow {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section {
+            padding: 90px clamp(20px, 5vw, 72px);
+        }
+
+        .section-head {
+            max-width: 650px;
+            margin-bottom: 38px;
+        }
+
+        .section-head h2,
+        .download h2 {
+            margin: 0 0 12px;
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(30px, 5vw, 80px);
+            min-height: 620px;
+            padding: 80px clamp(20px, 8vw, 110px);
+            background:
+                radial-gradient(circle at 82% 12%, #ffe5cc 0, transparent 42%),
+                linear-gradient(160deg, #fffaf2, #f6f1e8);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            right: -100px;
+            bottom: -180px;
+            border: 1px solid #f0783230;
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px #f0783208,
+                0 0 0 70px #f0783206;
+        }
+
+        .hero h1 {
+            margin: 0 0 20px;
+            font-size: clamp(44px, 6vw, 76px);
+            line-height: 1.05;
+            letter-spacing: -0.055em;
+        }
+
+        .hero h1 em {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        .lead {
+            max-width: 510px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .hero-art {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 350px;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            width: min(340px, 80%);
+            aspect-ratio: 1;
+            border: 1px solid #f0783240;
+            border-radius: 50%;
+            animation: rotate 30s linear infinite;
+        }
+
+        .hero-decoration::before,
+        .hero-decoration::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .hero-decoration::before {
+            top: 15%;
+            left: 12%;
+        }
+
+        .hero-decoration::after {
+            right: 5%;
+            bottom: 25%;
+            width: 8px;
+            height: 8px;
+        }
+
+        .hero-card {
+            position: relative;
+            z-index: 1;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.10),
+                0 5px 15px rgba(0, 0, 0, 0.04);
+            transform: rotate(-3deg);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .hero-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.13),
+                0 5px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .hero-preview-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 11px;
+            object-fit: cover;
+        }
+
+        .hero-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-card-top strong {
+            font-size: 17px;
+        }
+
+        .hero-card-top span {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .task:last-child {
+            border: 0;
+        }
+
+        .task-check {
+            display: grid;
+            place-items: center;
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--accent);
+            border-radius: 7px;
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        .task div {
+            flex: 1;
+        }
+
+        .task strong,
+        .task small {
+            display: block;
+        }
+
+        .task strong {
+            font-size: 13px;
+        }
+
+        .task small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .task-date {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Core feature */
+
+        .feature-section {
+            background: var(--panel);
+        }
+
+        .core-feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .feature-content h2 {
+            margin: 0 0 20px;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -0.04em;
+        }
+
+        .feature-content p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .feature-points {
+            display: grid;
+            gap: 15px;
+            margin-top: 28px;
+        }
+
+        .feature-point {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .feature-point span {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 30px;
+            height: 30px;
+            background: var(--accent-soft);
+            border-radius: 9px;
+            color: var(--accent);
+        }
+
+        .feature-visual {
+            padding: 32px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+        }
+
+        .deadline-card {
+            padding: 22px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            box-shadow: 0 10px 30px #4a352010;
+        }
+
+        .deadline-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .deadline-heading strong {
+            font-size: 16px;
+        }
+
+        .deadline-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .deadline-item {
+            margin-bottom: 17px;
+        }
+
+        .deadline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .deadline-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .deadline-info span:last-child {
+            color: var(--muted);
+        }
+
+        .progress {
+            height: 6px;
+            background: var(--bg);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: var(--accent);
+            border-radius: inherit;
+        }
+
+        /* Features */
+
+        .feature-section {
+            background: var(--panel);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 90px;
+        }
+
+        .feature {
+            padding: 26px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            transition: transform 250ms ease, border-color 250ms ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 18px;
+            background: var(--accent-soft);
+            border-radius: 11px;
+            color: var(--accent);
+            font-size: 21px;
+        }
+
+        .feature h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .feature p {
+            max-width: 420px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Workspace showcase */
+
+        .core-feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding-top: 10px;
+        }
+
+        .feature-content h2 {
+            margin: 0 0 20px;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -0.04em;
+        }
+
+        .feature-content p {
+            margin: 0 0 16px;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .feature-visual {
+            padding: 32px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+        }
+
+        @media (max-width: 860px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+                margin-bottom: 65px;
+            }
+
+            .core-feature {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feature-visual {
+                padding: 15px;
+            }
+
+            .feature {
+                padding: 22px;
+            }
+        }
+
+        .feature-gif {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--bg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-gif img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Notifications */
+
+        .notifications {
+            background: #efe8dc;
+        }
+
+        .notification-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: inherit;
+        }
+
+        .notification-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .notification-card {
+            padding: 16px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 250ms ease, border-color 250ms ease;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--accent);
+        }
+
+        .notification-preview {
+            display: grid;
+            place-items: center;
+            min-height: 190px;
+            padding: 20px;
+            background: #f3eee7;
+            border-radius: 11px;
+        }
+
+        /* In-app notification */
+
+        .app-notification {
+            width: 100%;
+            max-width: 240px;
+            padding: 18px;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px #4a352015;
+        }
+
+        .notification-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .notification-top strong {
+            color: var(--accent);
+        }
+
+        .app-notification h4 {
+            margin: 0 0 5px;
+            font-size: 14px;
+        }
+
+        .app-notification p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* System notification */
+
+        .system-notification {
+            width: 100%;
+            max-width: 260px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #e3e3e3;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px #00000012;
+            color: #333;
+        }
+
+        .system-top {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .system-icon {
+            display: grid;
+            place-items: center;
+            width: 25px;
+            height: 25px;
+            background: var(--accent);
+            border-radius: 7px;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .system-notification h4 {
+            margin: 0 0 4px;
+            font-size: 13px;
+        }
+
+        .system-notification p {
+            margin: 0;
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* Email notification */
+
+        .email-notification {
+            width: 100%;
+            max-width: 260px;
+            padding: 16px;
+            background: white;
+            border: 1px solid #e4e4e4;
+            border-radius: 10px;
+            color: #333;
+            box-shadow: 0 8px 25px #00000010;
+        }
+
+        .email-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 13px;
+            font-size: 10px;
+            color: #888;
+        }
+
+        .email-notification h4 {
+            margin: 0 0 8px;
+            font-size: 13px;
+        }
+
+        .email-notification p {
+            margin: 0;
+            color: #777;
+            font-size: 11px;
+        }
+
+        .notification-caption {
+            padding: 17px 5px 5px;
+        }
+
+        .notification-caption h3 {
+            margin: 0 0 5px;
+            font-size: 16px;
+        }
+
+        .notification-caption p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Download */
+
+        .download {
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        .download-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 340px;
+            padding: 65px 75px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .download-content {
+            position: relative;
+            z-index: 2;
+            max-width: 530px;
+        }
+
+        .download-eyebrow {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #888888;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .download-card h2 {
+            margin: 0;
+            color: #111111;
+            font-size: clamp(38px, 5vw, 56px);
+            letter-spacing: -0.055em;
+        }
+
+        .download-content p {
+            max-width: 420px;
+            margin: 18px 0 25px;
+            color: #777777;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .download-button span {
+            font-size: 18px;
+        }
+
+        .download-platforms {
+            display: block;
+            margin-top: 16px;
+            color: #999999;
+            font-size: 11px;
+        }
+
+        /* Decorative graphic */
+
+        .download-decoration {
+            position: absolute;
+            top: 50%;
+            right: 9%;
+            width: 300px;
+            height: 300px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .download-mark {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 150px;
+            height: 150px;
+            border: 1px solid #e8e8e8;
+            border-radius: 35px;
+            color: #171717;
+            font-size: 90px;
+            font-weight: 800;
+            letter-spacing: -0.12em;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.06),
+                inset 0 0 30px rgba(0, 0, 0, 0.015);
+            transform: rotate(-8deg);
+        }
+
+        .decoration-line {
+            position: absolute;
+            display: block;
+            border: 1px solid #eeeeee;
+            border-radius: 50%;
+        }
+
+        .line-one {
+            width: 220px;
+            height: 220px;
+        }
+
+        .line-two {
+            width: 270px;
+            height: 270px;
+        }
+
+        .line-three {
+            width: 320px;
+            height: 320px;
+        }
+
+        .decoration-dot {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #222222;
+        }
+
+        .dot-one {
+            top: 35px;
+            right: 48px;
+        }
+
+        .dot-two {
+            bottom: 40px;
+            left: 35px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+            .download-card {
+                min-height: 380px;
+                padding: 45px 28px;
+            }
+
+            .download-content {
+                max-width: 100%;
+            }
+
+            .download-decoration {
+                right: -130px;
+                top: 75%;
+                opacity: 0.35;
+            }
+        }
+
+        /* Footer */
+
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px clamp(20px, 5vw, 72px);
+            background: #fffdfa;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer span:first-child {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        footer span:last-child {
+            color: var(--muted);
+        }
+
+        /* Animations */
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(-1deg);
+            }
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 700ms ease, transform 700ms ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-copy {
+            animation: heroEnter 900ms ease both;
+        }
+
+        .hero-art {
+            animation: heroEnter 1100ms ease both;
+        }
+
+        @keyframes heroEnter {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+
+        @media (max-width: 860px) {
+            .hero,
+            .core-feature {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 65px;
+                text-align: center;
+            }
+
+            .lead {
+                margin-inline: auto;
+            }
+
+            .hero-meta {
+                justify-content: center;
+            }
+
+            .hero-art {
+                min-height: 320px;
+            }
+
+            .core-feature {
+                gap: 35px;
+            }
+
+            .notification-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin-inline: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .section {
+                padding-top: 65px;
+                padding-bottom: 65px;
+            }
+
+            .feature-visual {
+                padding: 15px;
+            }
+
+            .download-card {
+                padding: 55px 20px;
+            }
+
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="#top">
+            <img src="https://file.garden/adn8-rHxCVO98ZFx/anvilLogoOrange.png" alt="Anvil Logo" class="brand-logo">
+            <span>Anvil</span>
+        </a>
+
+        <a class="header-download" id="headerDownload" href="downloads/Anvil-Setup.exe" download>
+            Download for Windows ↓
+        </a>
+    </header>
+
+    <main id="top">
+
+        <!-- Hero -->
+
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">A LIGHTWEIGHT TASK MANAGEMENT APP</span>
+
+                <h1>Forge better habits.<br /><em>Shape your future.</em></h1>
+
+                <p class="lead">
+                    Anvil helps you bring your responsibilities together,
+                    organize what matters, and stay ahead of every deadline.
+                    Everything you need to stay on track, in one dedicated workspace.
+                </p>
+
+                <div class="hero-meta">
+                    <span>Lightweight</span>
+                    <span>Deadline reminders</span>
+                    <span>Windows &amp; Linux</span>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-decoration"></div>
+
+                <div class="hero-card">
+                    <img
+                        src="https://file.garden/adn8-rHxCVO98ZFx/anvilScreenshot1.jpg"
+                        alt="Anvil application screenshot"
+                        class="hero-preview-image"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+
+        <section id="features" class="section feature-section">
+
+            <div class="section-head reveal">
+                <span class="eyebrow">WHAT MAKES ANVIL</span>
+                <h2>Stay organized. Stay ahead.</h2>
+                <p>
+                    Everything you need to manage your responsibilities
+                    without unnecessary complexity.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature reveal">
+                    <h3>Task Management</h3>
+                    <p>
+                        Bring all your responsibilities into one place.
+                        Create, organize, and manage tasks with ease.
+                    </p>
+                </article>
+
+                <article class="feature reveal">
+                    <h3>Deadline Tracking</h3>
+                    <p>
+                        Keep track of upcoming due dates and prioritize
+                        what needs your attention.
+                    </p>
+                </article>
+
+                <article class="feature reveal">
+                    <h3>Timely Reminders</h3>
+                    <p>
+                        Get notified about important deadlines so
+                        nothing important slips through the cracks.
+                    </p>
+                </article>
+
+                <article class="feature reveal">
+                    <h3>Email Integration</h3>
+                    <p>
+                        Receive deadline notifications through email,
+                        even when Anvil isn't running.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="core-feature reveal">
+
+                <div class="feature-content">
+                    <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+
+                    <h2>Everything in one place.</h2>
+
+                    <p>
+                        Anvil brings your tasks, deadlines, and reminders
+                        together in a dedicated workspace. No unnecessary
+                        distractions, no complicated workflows.
+                        Just a straightforward way to stay on top of things.
+                    </p>
+
+                    <p>
+                        Designed to be lightweight and responsive,
+                        Anvil keeps your experience smooth while you
+                        focus on what matters.
+                    </p>
+                </div>
+
+                <div class="feature-visual">
+                    <div class="feature-gif">
+                        <img src="assets/anvil-preview.gif" alt="Anvil workspace preview">
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Notifications -->
+
+        <section id="notifications" class="section notifications">
+            <div class="section-head reveal">
+                <span class="eyebrow">NEVER MISS WHAT MATTERS</span>
+                <h2>Reminders that reach you.</h2>
+                <p>
+                    Anvil keeps you informed through three notification channels,
+                    so important deadlines don't go unnoticed.
+                </p>
+            </div>
+
+            <div class="notification-grid">
+
+                <article class="notification-card reveal">
+                    <div class="notification-preview">
+                        <img
+                            src="assets/in-app-notification.png"
+                            alt="In-app notification preview"
+                            class="notification-image"
+                        >
+                    </div>
+
+                    <div class="notification-caption">
+                        <h3>In-app notifications</h3>
+                        <p>Get reminders directly inside your Anvil workspace.</p>
+                    </div>
+                </article>
+
+                <article class="notification-card reveal">
+                    <div class="notification-preview">
+                        <img
+                            src="assets/system-notification.png"
+                            alt="System notification preview"
+                            class="notification-image"
+                        >
+                    </div>
+
+                    <div class="notification-caption">
+                        <h3>System notifications</h3>
+                        <p>Receive desktop notifications even while working in other applications.</p>
+                    </div>
+                </article>
+
+                <article class="notification-card reveal">
+                    <div class="notification-preview">
+                        <img
+                            src="assets/email-notification.png"
+                            alt="Email notification preview"
+                            class="notification-image"
+                        >
+                    </div>
+
+                    <div class="notification-caption">
+                        <h3>Email notifications</h3>
+                        <p>Stay updated through your inbox, even when Anvil is closed.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Download -->
+
+        <section id="download" class="section download">
+            <div class="download-card reveal">
+
+                <div class="download-content">
+                    <span class="download-eyebrow">GET STARTED WITH ANVIL</span>
+
+                    <h2>Ready when you are.</h2>
+
+                    <p>
+                        Bring your tasks, deadlines, and daily goals together.
+                        Everything you need to stay organised, in one place.
+                    </p>
+
+                    <a class="btn download-button" id="mainDownload"
+                        href="downloads/Anvil-Setup.exe" download>
+                        Download for Windows <span>↓</span>
+                    </a>
+
+                    <span class="download-platforms">
+                        Available for Windows and Linux
+                    </span>
+                </div>
+
+                <div class="download-decoration" aria-hidden="true">
+                    <img src="https://file.garden/adn8-rHxCVO98ZFx/anvilLogoOrange.png" alt="Anvil Logo" class="download-mark">
+                    <span class="decoration-line line-one"></span>
+                    <span class="decoration-line line-two"></span>
+                    <span class="decoration-line line-three"></span>
+                    <span class="decoration-dot dot-one"></span>
+                    <span class="decoration-dot dot-two"></span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>Anvil · v0.1.0</span>
+        <span>© 2026 Team Anvil</span>
+    </footer>
+
+    <script>
+        // Change the download link based on the user's operating system.
+
+        const platform = navigator.userAgent.toLowerCase();
+
+        const isLinux = platform.includes("linux");
+        const isWindows = platform.includes("windows");
+
+        const downloadButton = document.getElementById("mainDownload");
+        const headerDownload = document.getElementById("headerDownload");
+
+        let downloadLabel = "Download";
+        let downloadFile = "";
+
+        if (isLinux) {
+            downloadLabel = "Download for Linux";
+            downloadFile = "downloads/Anvil.AppImage";
+        } else if (isWindows) {
+            downloadLabel = "Download for Windows";
+            downloadFile = "downloads/Anvil-Setup.exe";
+        }
+
+        if (downloadFile) {
+            downloadButton.href = downloadFile;
+            headerDownload.href = downloadFile;
+
+            downloadButton.innerHTML = `${downloadLabel} <span>↓</span>`;
+            headerDownload.textContent = `${downloadLabel} ↓`;
+
+            downloadButton.setAttribute("download", "");
+            headerDownload.setAttribute("download", "");
+        } else {
+            downloadButton.textContent = "View downloads";
+            headerDownload.textContent = "View downloads";
+
+            downloadButton.href = "#download";
+            headerDownload.href = "#download";
+        }
+
+        // Scroll reveal animations.
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+</body>
+</html>
