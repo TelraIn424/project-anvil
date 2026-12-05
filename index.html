@@ -29,164 +29,6 @@
             --shadow: 0 18px 50px #4a352018;
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #2A2724;
-                --panel: #36322D;
-                --text: #F2ECE5;
-                --muted: #B0A69B;
-                --line: #49433D;
-
-                --accent: #F07832;
-                --accent-dark: #D96120;
-                --accent-soft: #49352A;
-
-                --shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
-            }
-
-            /* Base */
-            body {
-                background: var(--bg);
-                color: var(--text);
-            }
-
-            /* Header */
-            .site-header {
-                background: rgba(54, 50, 45, 0.92);
-                border-color: var(--line);
-            }
-
-            /* Hero */
-            .hero {
-                background:
-                    radial-gradient(circle at 82% 12%, #49352A 0, transparent 42%),
-                    linear-gradient(160deg, #36322D, #2A2724);
-            }
-
-            .hero-card {
-                background: var(--panel);
-                box-shadow:
-                    0 25px 60px rgba(0, 0, 0, 0.25),
-                    0 5px 15px rgba(0, 0, 0, 0.12);
-            }
-
-            .hero-card:hover {
-                box-shadow:
-                    0 30px 70px rgba(0, 0, 0, 0.3),
-                    0 5px 15px rgba(0, 0, 0, 0.15);
-            }
-
-            /* Feature section */
-            .feature-section {
-                background: var(--panel);
-            }
-
-            .feature {
-                background: var(--bg);
-                border-color: var(--line);
-            }
-
-            .feature:hover {
-                border-color: var(--accent);
-            }
-
-            .feature-visual {
-                background: #302C28;
-                border-color: var(--line);
-            }
-
-            .feature-gif {
-                background: #2A2724;
-                border-color: var(--line);
-            }
-
-            .deadline-card {
-                background: var(--panel);
-                border-color: var(--line);
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            }
-
-            .progress {
-                background: #49433D;
-            }
-
-            /* Notifications */
-            .notifications {
-                background: #302C28;
-            }
-
-            .notification-preview {
-                background: #36322D;
-            }
-
-            .notification-caption {
-                color: var(--text);
-            }
-
-            /* Download */
-            .download-card {
-                background: #36322D;
-                border-color: var(--line);
-            }
-
-            .download-eyebrow {
-                color: var(--muted);
-            }
-
-            .download-card h2 {
-                color: var(--text);
-            }
-
-            .download-content p {
-                color: var(--muted);
-            }
-
-            .download-platforms {
-                color: #A69B90;
-            }
-
-            .download-mark {
-                border-color: #514A43;
-                color: var(--text);
-                box-shadow:
-                    0 20px 60px rgba(0, 0, 0, 0.2),
-                    inset 0 0 30px rgba(255, 255, 255, 0.015);
-            }
-
-            .decoration-line {
-                border-color: #514A43;
-            }
-
-            .decoration-dot {
-                background: var(--accent);
-            }
-
-            /* Footer */
-            footer {
-                background: #36322D;
-                border-color: var(--line);
-                color: var(--muted);
-            }
-
-            footer span:first-child {
-                color: var(--text);
-            }
-
-            footer span:last-child {
-                color: var(--muted);
-            }
-
-            /* Buttons */
-            .btn {
-                box-shadow: 0 8px 22px rgba(240, 120, 50, 0.2);
-            }
-
-            .btn:hover {
-                box-shadow: 0 12px 26px rgba(240, 120, 50, 0.3);
-            }
-        }
-
-
         * {
             box-sizing: border-box;
         }
@@ -1186,6 +1028,180 @@
                 transform: translateY(0);
             }
         }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #2A2724;
+                --panel: #36322D;
+                --text: #F2ECE5;
+                --muted: #B0A69B;
+                --line: #49433D;
+
+                --accent: #F07832;
+                --accent-dark: #D96120;
+                --accent-soft: #49352A;
+
+                --shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+            }
+
+            /* Base */
+            body {
+                background: var(--bg);
+                color: var(--text);
+            }
+
+            /* Header */
+            .site-header {
+                background: rgba(54, 50, 45, 0.92);
+                border-color: var(--line);
+            }
+
+            /* Hero */
+            .hero {
+                background:
+                    radial-gradient(circle at 82% 12%, #49352A 0, transparent 42%),
+                    linear-gradient(160deg, #36322D, #2A2724);
+            }
+
+            .hero-card {
+                background: var(--panel);
+                box-shadow:
+                    0 25px 60px rgba(0, 0, 0, 0.25),
+                    0 5px 15px rgba(0, 0, 0, 0.12);
+            }
+
+            .hero-card:hover {
+                box-shadow:
+                    0 30px 70px rgba(0, 0, 0, 0.3),
+                    0 5px 15px rgba(0, 0, 0, 0.15);
+            }
+
+            /* Feature section */
+            .feature-section {
+                background: var(--panel);
+            }
+
+            .feature {
+                background: var(--bg);
+                border-color: var(--line);
+            }
+
+            .feature:hover {
+                border-color: var(--accent);
+            }
+
+            .feature-visual {
+                background: #302C28;
+                border-color: var(--line);
+            }
+
+            .feature-gif {
+                background: #2A2724;
+                border-color: var(--line);
+            }
+
+            .deadline-card {
+                background: var(--panel);
+                border-color: var(--line);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+
+            .progress {
+                background: #49433D;
+            }
+
+            /* Notifications */
+            .notifications {
+                background: #302C28;
+            }
+
+            .notification-preview {
+                background: #36322D;
+            }
+
+            .notification-caption {
+                color: var(--text);
+            }
+
+            /* Download */
+            .download-card {
+                background: #36322D;
+                border-color: var(--line);
+            }
+
+            .download-eyebrow {
+                color: var(--muted);
+            }
+
+            .download-card h2 {
+                color: var(--text);
+            }
+
+            .download-content p {
+                color: var(--muted);
+            }
+
+            .download-platforms {
+                color: #A69B90;
+            }
+
+            .download-mark {
+                border-color: #514A43;
+                color: var(--text);
+                box-shadow:
+                    0 20px 60px rgba(0, 0, 0, 0.2),
+                    inset 0 0 30px rgba(255, 255, 255, 0.015);
+            }
+
+            .decoration-line {
+                border-color: #514A43;
+            }
+
+            .decoration-dot {
+                background: var(--accent);
+            }
+
+            /* Footer */
+            footer {
+                background: #36322D;
+                border-color: var(--line);
+                color: var(--muted);
+            }
+
+            footer span:first-child {
+                color: var(--text);
+            }
+
+            footer span:last-child {
+                color: var(--muted);
+            }
+
+            /* Buttons */
+            .btn {
+                box-shadow: 0 8px 22px rgba(240, 120, 50, 0.2);
+            }
+
+            .btn:hover {
+                box-shadow: 0 12px 26px rgba(240, 120, 50, 0.3);
+            }
+
+            /* Hero section */
+            .hero {
+                background:
+                    radial-gradient(circle at 82% 12%, #49352A 0, transparent 42%),
+                    linear-gradient(160deg, #36322D, #2A2724);
+            }
+
+            /* Reminders section */
+            .notifications {
+                background: #302C28;
+            }
+
+            .notification-preview {
+                background: #36322D;
+            }
+        }
+
     </style>
 </head>
 
