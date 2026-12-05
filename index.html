@@ -1346,7 +1346,7 @@
 
                     <h2>Ready when you are.</h2>
 
-                    <p>
+                    <p id="downloadDescription">
                         Bring your tasks, deadlines, and daily goals together.
                         Everything you need to stay organised, in one place.
                     </p>
@@ -1356,13 +1356,18 @@
                         Download for Windows <span>↓</span>
                     </a>
 
-                    <span class="download-platforms">
+                    <span class="download-platforms" id="downloadPlatforms">
                         Available for Windows and Linux
                     </span>
+
+                    <p id="supportMessage" style="display: none; margin-top: 24px;">
+                        We appreciate the support &lt;3
+                    </p>
                 </div>
 
                 <div class="download-decoration" aria-hidden="true">
-                    <img src="https://file.garden/adn8-rHxCVO98ZFx/anvilLogoOrange.png" alt="Anvil Logo" class="download-mark">
+                    <img src="https://file.garden/adn8-rHxCVO98ZFx/anvilLogoOrange.png"
+                        alt="Anvil Logo" class="download-mark">
                     <span class="decoration-line line-one"></span>
                     <span class="decoration-line line-two"></span>
                     <span class="decoration-line line-three"></span>
@@ -1372,7 +1377,6 @@
 
             </div>
         </section>
-
     </main>
 
     <footer>
@@ -1388,36 +1392,65 @@
         const isLinux = platform.includes("linux");
         const isWindows = platform.includes("windows");
 
+        // Detect mobile devices.
+        const isMobile = /android|iphone|ipad|ipod|mobile/i.test(platform);
+
         const downloadButton = document.getElementById("mainDownload");
         const headerDownload = document.getElementById("headerDownload");
+
+        const downloadDescription = document.getElementById("downloadDescription");
+        const downloadPlatforms = document.getElementById("downloadPlatforms");
+        const supportMessage = document.getElementById("supportMessage");
 
         let downloadLabel = "Download";
         let downloadFile = "";
 
-        if (isLinux) {
-            downloadLabel = "Download for Linux";
-            downloadFile = "https://github.com/TelraIn424/project-anvil/releases/download/appimage/project-anvil-0.1.0.AppImage";
-        } else if (isWindows) {
-            downloadLabel = "Download for Windows";
-            downloadFile = "https://github.com/TelraIn424/project-anvil/releases/download/v0.1.0/Anvil.Studies.Setup.0.1.0.exe";
-        }
+        if (isMobile) {
 
-        if (downloadFile) {
-            downloadButton.href = downloadFile;
-            headerDownload.href = downloadFile;
-
-            downloadButton.innerHTML = `${downloadLabel} <span>↓</span>`;
-            headerDownload.textContent = `${downloadLabel} ↓`;
-
-            downloadButton.setAttribute("download", "");
-            headerDownload.setAttribute("download", "");
-        } else {
-            downloadButton.textContent = "View downloads";
-            headerDownload.textContent = "View downloads";
-
-            downloadButton.href = "#download";
+            // Header button scrolls to the download section.
+            headerDownload.textContent = "Download";
             headerDownload.href = "#download";
+            headerDownload.removeAttribute("download");
+
+            // Replace desktop download information.
+            downloadDescription.textContent =
+                "Currently, Anvil is not yet available on mobile! It is available on both Windows and Linux.";
+
+            // Hide the actual download button and platform label.
+            downloadButton.style.display = "none";
+            downloadPlatforms.style.display = "none";
+
+            // Show appreciation message.
+            supportMessage.style.display = "block";
+
+        } else {
+
+            if (isLinux) {
+                downloadLabel = "Download for Linux";
+                downloadFile = "https://github.com/TelraIn424/project-anvil/releases/download/appimage/project-anvil-0.1.0.AppImage";
+            } else if (isWindows) {
+                downloadLabel = "Download for Windows";
+                downloadFile = "https://github.com/TelraIn424/project-anvil/releases/download/v0.1.0/Anvil.Studies.Setup.0.1.0.exe";
+            }
+
+            if (downloadFile) {
+                downloadButton.href = downloadFile;
+                headerDownload.href = downloadFile;
+
+                downloadButton.innerHTML = `${downloadLabel} <span>↓</span>`;
+                headerDownload.textContent = `${downloadLabel} ↓`;
+
+                downloadButton.setAttribute("download", "");
+                headerDownload.setAttribute("download", "");
+            } else {
+                downloadButton.textContent = "View downloads";
+                headerDownload.textContent = "View downloads";
+
+                downloadButton.href = "#download";
+                headerDownload.href = "#download";
+            }
         }
+
 
         // Scroll reveal animations.
 
