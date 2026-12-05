@@ -29,6 +29,90 @@
             --shadow: 0 18px 50px #4a352018;
         }
 
+        /* Dark mode */
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #2A2724;
+                --panel: #36322D;
+                --text: #F2ECE5;
+                --muted: #B0A69B;
+                --line: #49433D;
+
+                /* Keep the original accent */
+                --accent: #F07832;
+                --accent-dark: #D96120;
+                --accent-soft: #49352A;
+
+                --shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+            }
+
+            .site-header {
+                background: rgba(54, 50, 45, 0.92);
+            }
+
+            .hero {
+                background:
+                    radial-gradient(circle at 82% 12%, #49352A 0, transparent 42%),
+                    linear-gradient(160deg, #36322D, #2A2724);
+            }
+
+            .hero-card {
+                background: var(--panel);
+                box-shadow:
+                    0 25px 60px rgba(0, 0, 0, 0.25),
+                    0 5px 15px rgba(0, 0, 0, 0.12);
+            }
+
+            .notifications {
+                background: #302C28;
+            }
+
+            .notification-preview {
+                background: #36322D;
+            }
+
+            .download-card {
+                background: #36322D;
+            }
+
+            .download-eyebrow {
+                color: #B0A69B;
+            }
+
+            .download-card h2 {
+                color: var(--text);
+            }
+
+            .download-content p {
+                color: var(--muted);
+            }
+
+            .download-platforms {
+                color: #A69B90;
+            }
+
+            .download-mark {
+                border-color: #514A43;
+                color: var(--text);
+                box-shadow:
+                    0 20px 60px rgba(0, 0, 0, 0.2),
+                    inset 0 0 30px rgba(255, 255, 255, 0.015);
+            }
+
+            .decoration-line {
+                border-color: #514A43;
+            }
+
+            .decoration-dot {
+                background: var(--accent);
+            }
+
+            footer {
+                background: #36322D;
+            }
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -221,6 +305,8 @@
             position: relative;
             display: grid;
             place-items: center;
+            min-width: 0;
+            width: 100%;
             min-height: 350px;
         }
 
@@ -258,6 +344,8 @@
         .hero-card {
             position: relative;
             z-index: 1;
+            width: 100%;
+            max-width: 540px;
             background: #ffffff;
             border-radius: 20px;
             box-shadow:
@@ -279,7 +367,7 @@
             width: 100%;
             height: auto;
             border-radius: 11px;
-            object-fit: cover;
+            object-fit: contain;
         }
 
         .hero-card-top {
@@ -349,13 +437,6 @@
 
         .feature-section {
             background: var(--panel);
-        }
-
-        .core-feature {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
         }
 
         .feature-content h2 {
@@ -516,10 +597,14 @@
 
         .core-feature {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(24px, 5vw, 60px);
             align-items: center;
             padding-top: 10px;
+        }
+
+        .feature-content {
+            min-width: 0;
         }
 
         .feature-content h2 {
@@ -536,32 +621,12 @@
         }
 
         .feature-visual {
-            padding: 32px;
+            min-width: 0;
+            width: 100%;
+            padding: clamp(12px, 2.5vw, 32px);
             background: var(--bg);
             border: 1px solid var(--line);
             border-radius: 18px;
-        }
-
-        @media (max-width: 860px) {
-            .feature-grid {
-                grid-template-columns: 1fr;
-                margin-bottom: 65px;
-            }
-
-            .core-feature {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .feature-visual {
-                padding: 15px;
-            }
-
-            .feature {
-                padding: 22px;
-            }
         }
 
         .feature-gif {
@@ -574,11 +639,12 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
         }
 
-        .feature-gif img {
+        .feature-gif video {
             display: block;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            border-radius: inherit;
         }
 
         /* Notifications */
@@ -587,153 +653,56 @@
             background: #efe8dc;
         }
 
+        .notification-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .notification-card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notification-card:nth-child(1) {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .notification-card:nth-child(3) {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .notification-card:nth-child(2) {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+
+        .notification-preview {
+            width: 100%;
+            aspect-ratio: 1;
+            padding: 16px;
+            overflow: hidden;
+            background: #f3eee7;
+            border-radius: 14px;
+        }
+
+        .notification-preview-wide {
+            aspect-ratio: 16 / 5;
+            padding: 16px;
+        }
+
         .notification-image {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: contain;
-            border-radius: inherit;
-        }
-
-        .notification-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .notification-card {
-            padding: 16px;
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            transition: transform 250ms ease, border-color 250ms ease;
-        }
-
-        .notification-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--accent);
-        }
-
-        .notification-preview {
-            display: grid;
-            place-items: center;
-            min-height: 190px;
-            padding: 20px;
-            background: #f3eee7;
-            border-radius: 11px;
-        }
-
-        /* In-app notification */
-
-        .app-notification {
-            width: 100%;
-            max-width: 240px;
-            padding: 18px;
-            background: white;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            box-shadow: 0 8px 25px #4a352015;
-        }
-
-        .notification-top {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        .notification-top strong {
-            color: var(--accent);
-        }
-
-        .app-notification h4 {
-            margin: 0 0 5px;
-            font-size: 14px;
-        }
-
-        .app-notification p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        /* System notification */
-
-        .system-notification {
-            width: 100%;
-            max-width: 260px;
-            padding: 15px;
-            background: #fff;
-            border: 1px solid #e3e3e3;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px #00000012;
-            color: #333;
-        }
-
-        .system-top {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 12px;
-            font-size: 11px;
-            color: #666;
-        }
-
-        .system-icon {
-            display: grid;
-            place-items: center;
-            width: 25px;
-            height: 25px;
-            background: var(--accent);
-            border-radius: 7px;
-            color: white;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        .system-notification h4 {
-            margin: 0 0 4px;
-            font-size: 13px;
-        }
-
-        .system-notification p {
-            margin: 0;
-            font-size: 11px;
-            color: #777;
-        }
-
-        /* Email notification */
-
-        .email-notification {
-            width: 100%;
-            max-width: 260px;
-            padding: 16px;
-            background: white;
-            border: 1px solid #e4e4e4;
-            border-radius: 10px;
-            color: #333;
-            box-shadow: 0 8px 25px #00000010;
-        }
-
-        .email-top {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 13px;
-            font-size: 10px;
-            color: #888;
-        }
-
-        .email-notification h4 {
-            margin: 0 0 8px;
-            font-size: 13px;
-        }
-
-        .email-notification p {
-            margin: 0;
-            color: #777;
-            font-size: 11px;
+            border-radius: 9px;
         }
 
         .notification-caption {
@@ -749,6 +718,30 @@
             margin: 0;
             color: var(--muted);
             font-size: 13px;
+        }
+
+        /* Responsive notifications */
+
+        @media (max-width: 600px) {
+            .notification-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .notification-card:nth-child(1),
+            .notification-card:nth-child(2),
+            .notification-card:nth-child(3) {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .notification-preview-wide {
+                aspect-ratio: 16 / 9;
+            }
+
+            .notification-caption {
+                padding-top: 12px;
+            }
         }
 
         /* Download */
@@ -894,25 +887,6 @@
             left: 35px;
         }
 
-        /* Responsive */
-
-        @media (max-width: 700px) {
-            .download-card {
-                min-height: 380px;
-                padding: 45px 28px;
-            }
-
-            .download-content {
-                max-width: 100%;
-            }
-
-            .download-decoration {
-                right: -130px;
-                top: 75%;
-                opacity: 0.35;
-            }
-        }
-
         /* Footer */
 
         footer {
@@ -934,6 +908,160 @@
 
         footer span:last-child {
             color: var(--muted);
+        }
+
+        /* Responsive workspace showcase */
+
+        @media (max-width: 900px) {
+            .core-feature {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .feature-content {
+                max-width: 650px;
+            }
+
+            .feature-visual {
+                max-width: 100%;
+            }
+
+            .download-decoration {
+                display: none;
+            }
+
+            .download-card {
+                justify-content: center;
+                padding: 45px 30px;
+                min-height: auto;
+            }
+
+            .download-content {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .core-feature {
+                gap: 24px;
+            }
+
+            .feature-content h2 {
+                font-size: clamp(28px, 8vw, 36px);
+            }
+
+            .feature-content p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .feature-visual {
+                padding: 10px;
+                border-radius: 14px;
+            }
+
+            .feature-gif {
+                aspect-ratio: 16 / 10;
+                border-radius: 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .feature-visual {
+                padding: 7px;
+            }
+        }
+
+        /* Responsive hero */
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                min-height: auto;
+                padding: 75px clamp(24px, 7vw, 60px);
+            }
+
+            .hero-copy {
+                max-width: 700px;
+            }
+
+            .hero-art {
+                min-height: auto;
+                padding: 15px 0 25px;
+            }
+
+            .hero-card {
+                max-width: 650px;
+            }
+
+            .hero-decoration {
+                width: min(420px, 85%);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                gap: 35px;
+                padding: 55px 22px 65px;
+            }
+
+            .hero h1 {
+                font-size: clamp(38px, 10vw, 54px);
+                line-height: 1.08;
+                letter-spacing: -0.05em;
+            }
+
+            .lead {
+                font-size: 15px;
+                line-height: 1.75;
+            }
+
+            .hero-meta {
+                gap: 9px 15px;
+                margin-top: 22px;
+                font-size: 12px;
+            }
+
+            .hero-art {
+                padding: 10px 8px 20px;
+            }
+
+            .hero-card {
+                max-width: 100%;
+                border-radius: 14px;
+            }
+
+            .hero-preview-image {
+                border-radius: 9px;
+            }
+
+            .hero-decoration {
+                width: 85%;
+                max-width: 300px;
+            }
+
+            .hero::before {
+                width: 220px;
+                height: 220px;
+                right: -120px;
+                bottom: -120px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-meta {
+                gap: 8px 12px;
+            }
         }
 
         /* Animations */
@@ -965,7 +1093,9 @@
         }
 
         .hero-copy {
-            animation: heroEnter 900ms ease both;
+            min-width: 0;
+            position: relative;
+            z-index: 2;
         }
 
         .hero-art {
@@ -980,82 +1110,6 @@
             to {
                 opacity: 1;
                 transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-
-        @media (max-width: 860px) {
-            .hero,
-            .core-feature {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding-top: 65px;
-                text-align: center;
-            }
-
-            .lead {
-                margin-inline: auto;
-            }
-
-            .hero-meta {
-                justify-content: center;
-            }
-
-            .hero-art {
-                min-height: 320px;
-            }
-
-            .core-feature {
-                gap: 35px;
-            }
-
-            .notification-grid {
-                grid-template-columns: 1fr;
-                max-width: 480px;
-                margin-inline: auto;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 43px;
-            }
-
-            .section {
-                padding-top: 65px;
-                padding-bottom: 65px;
-            }
-
-            .feature-visual {
-                padding: 15px;
-            }
-
-            .download-card {
-                padding: 55px 20px;
-            }
-
-            footer {
-                justify-content: center;
-                text-align: center;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
             }
         }
     </style>
@@ -1182,7 +1236,17 @@
 
                 <div class="feature-visual">
                     <div class="feature-gif">
-                        <img src="assets/anvil-preview.gif" alt="Anvil workspace preview">
+                        <video
+                            src="https://file.garden/adn8-rHxCVO98ZFx/recordingMeta.webm"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                            disablepictureinpicture
+                            disableremoteplayback
+                            controlslist="nodownload nofullscreen noremoteplayback"
+                            aria-label="Anvil workspace preview">
+                        </video>
                     </div>
                 </div>
 
@@ -1207,7 +1271,7 @@
                 <article class="notification-card reveal">
                     <div class="notification-preview">
                         <img
-                            src="assets/in-app-notification.png"
+                            src="https://file.garden/adn8-rHxCVO98ZFx/anvilInAppNoti4.png"
                             alt="In-app notification preview"
                             class="notification-image"
                         >
@@ -1220,9 +1284,9 @@
                 </article>
 
                 <article class="notification-card reveal">
-                    <div class="notification-preview">
+                    <div class="notification-preview notification-preview-wide">
                         <img
-                            src="assets/system-notification.png"
+                            src="https://file.garden/adn8-rHxCVO98ZFx/anvilInAppNoti5.png"
                             alt="System notification preview"
                             class="notification-image"
                         >
@@ -1237,7 +1301,7 @@
                 <article class="notification-card reveal">
                     <div class="notification-preview">
                         <img
-                            src="assets/email-notification.png"
+                            src="https://file.garden/adn8-rHxCVO98ZFx/anvilEmailNoti0.png"
                             alt="Email notification preview"
                             class="notification-image"
                         >
@@ -1312,7 +1376,7 @@
 
         if (isLinux) {
             downloadLabel = "Download for Linux";
-            downloadFile = "https://github.com/TelraIn42x4/project-anvil/releases/download/appimage/project-anvil-0.1.0.AppImage";
+            downloadFile = "https://github.com/TelraIn424/project-anvil/releases/download/appimage/project-anvil-0.1.0.AppImage";
         } else if (isWindows) {
             downloadLabel = "Download for Windows";
             downloadFile = "https://github.com/TelraIn424/project-anvil/releases/download/v0.1.0/Anvil.Studies.Setup.0.1.0.exe";
